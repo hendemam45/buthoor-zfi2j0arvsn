@@ -22,8 +22,8 @@ let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}c
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const normT=t=>String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\s.,،؟?!:]+/g,' ').trim();
 const STAR=(sz=34)=>{const i='st'+Math.floor(Math.random()*1e6);return `<svg class="ob ui" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${i}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b52e"/><stop offset="1" stop-color="#d98a12"/></linearGradient><radialGradient id="${i}b" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M32 4l8.2 17.4 19 2.3-14 13 3.7 18.8L32 46.4 15.1 55.5l3.7-18.8-14-13 19-2.3z" fill="url(#${i}a)" stroke="#c9801a" stroke-width="2" stroke-linejoin="round"/><path d="M32 4l8.2 17.4 19 2.3-14 13 3.7 18.8L32 46.4 15.1 55.5l3.7-18.8-14-13 19-2.3z" fill="url(#${i}b)"/></svg>`};
-let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'3-bclips-eg.pack'};
-function loadIdx(){if(!IDX)IDX=fetch('1-bclips-index.json').then(r=>r.json()).catch(()=>({}));return IDX}
+let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'3-bclips-eg.pack',gu:'4-bclips-gu.pack'};
+function loadIdx(){if(!IDX)IDX=fetch('5-bclips-index.json').then(r=>r.json()).catch(()=>({}));return IDX}
 function getPack(n){if(!PK[n])PK[n]=fetch((PF[n]||('bclips-'+n+'.pack'))).then(r=>r.arrayBuffer());return PK[n]}
 function speak(text,lang,rate=.8){if(!S.sound)return false;
  const order=lang==='en-US'?['en']:lang==='ar-EG'?['eg','ar']:(S.dia==='gu'?['gu','ar']:['ar']);
