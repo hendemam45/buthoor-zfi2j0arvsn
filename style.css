@@ -226,3 +226,7 @@ small,.note,.prog{color:var(--muted)}
 
 .mdl{position:relative;display:inline-block;width:72px;height:72px}.mdl i{position:absolute;left:0;right:0;top:44%;text-align:center;font-style:normal;font-weight:900;font-size:17px;color:#7a5410;text-shadow:0 1px 0 rgba(255,255,255,.6)}.mdl.lk i{color:#8d8470}
 .medals .medal{display:flex;flex-direction:column;align-items:center;gap:2px}.medals .medal small{text-align:center}
+
+.g3>*{min-width:0}
+.opt .ob,.opt .pw{max-width:100%}.opt .ob{height:auto}.opt{overflow:hidden}
+.mcard{min-width:0;overflow:hidden}.mcard .ob{max-width:100%;height:auto}
