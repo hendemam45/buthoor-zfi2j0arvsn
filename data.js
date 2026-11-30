@@ -1,4 +1,4 @@
-// بيانات بُلبُل. كل الكلمات مسودة للمراجعة من الطبيبة قبل النشر.
+// بيانات بُلبُل: كلمات وعبارات التطبيق.
 // الصيغة: [فصحى, مصري, خليجي, English, أيقونة]  (الأيقونة: a:حيوان، s:شكل، n:عدد، c:لون، o:ضدان، أو رمز)
 const CATS=[
 {id:'sounds',ar:'أصوات الحيوانات',en:'Animal sounds',color:'#d9824b',w:[
@@ -34,11 +34,39 @@ const CATS=[
 ];
 const LETTERS=[['أ','أرنب','Rabbit','a:rabbit'],['ب','بطة','Duck','a:duck'],['ت','تفاحة','Apple','🍎'],['ث','ثعلب','Fox','a:fox'],['ج','جمل','Camel','a:camel'],['ح','حصان','Horse','a:horse'],['خ','خروف','Sheep','a:sheep'],['د','دجاجة','Hen','🐔'],['ذ','ذرة','Corn','🌽'],['ر','ريشة','Feather','🪶'],['ز','زرافة','Giraffe','a:giraffe'],['س','سمكة','Fish','a:fish'],['ش','شمس','Sun','☀️'],['ص','صورة','Picture','🖼️'],['ض','ضفدع','Frog','a:frog'],['ط','طائرة','Plane','✈️'],['ظ','ظرف','Envelope','✉️'],['ع','عصفور','Sparrow','a:bird'],['غ','غيمة','Cloud','☁️'],['ف','فيل','Elephant','a:elephant'],['ق','قمر','Moon','🌙'],['ك','كلب','Dog','a:dog'],['ل','ليمون','Lemon','🍋'],['م','موز','Banana','🍌'],['ن','نحلة','Bee','a:bee'],['ه','هلال','Crescent','s:moon'],['و','وردة','Flower','🌸'],['ي','يد','Hand','✋']];
 const PHRASES=[
-['أريد ماء','عايز مية','أبغى موية','I want water','طلب'],['أريد لعبة','عايز لعبة','أبغى لعبة','I want a toy','طلب'],['ساعدني','ساعدني','ساعدني','Help me','طلب'],['أحتاج مساعدة','محتاج مساعدة','أحتاج مساعدة','I need help','طلب'],
-['مرحبًا','أهلًا','هلا','Hello','تحية'],['إلى اللقاء','مع السلامة','مع السلامة','Goodbye','تحية'],['شكرًا','شكرًا','شكرًا','Thank you','أدب'],['من فضلك','لو سمحت','لو سمحت','Please','أدب'],
-['أنا جائع','أنا جعان','أنا جوعان','I am hungry','شعور'],['أنا متعب','أنا تعبان','أنا تعبان','I am tired','شعور'],['هذا كلبي','ده كلبي','هذا كلبي','This is my dog','وصف'],['هذه شجرة','دي شجرة','هذي شجرة','This is a tree','وصف'],
-['القطة تأكل','القطة بتاكل','القطة تاكل','The cat is eating','جملة'],['الولد يجري','الولد بيجري','الولد يركض','The boy is running','جملة'],['الباب مفتوح','الباب مفتوح','الباب مفتوح','The door is open','جملة'],
-['أين الكرة؟','فين الكورة؟','وين الكرة؟','Where is the ball?','سؤال'],['ما هذا؟','إيه ده؟','وش هذا؟','What is this?','سؤال'],['من هذا؟','مين ده؟','منو هذا؟','Who is this?','سؤال'],['لا أريد','مش عايز','ما أبي','I do not want it','رفض'],['نعم أريد','أيوه عايز','إي أبي','Yes, I want it','قبول']];
+['أريد ماء','عايز مية','أبغى موية','I want water','طلب'],
+['أريد لعبة','عايز لعبة','أبغى لعبة','I want a toy','طلب'],
+['أنا جائع','أنا جعان','أنا جوعان','I am hungry','شعور'],
+['الباب مفتوح','الباب مفتوح','الباب مفتوح','The door is open','وصف'],
+['القطة تنام','القطة نايمة','القطة نايمة','The cat is sleeping','جملة'],
+['الشمس ساطعة','الشمس طالعة','الشمس طالعة','The sun is shining','وصف'],
+['الكلب يجري','الكلب بيجري','الكلب يركض','The dog is running','جملة'],
+['الحليب بارد','اللبن ساقع','الحليب بارد','The milk is cold','وصف'],
+['التفاحة حمراء','التفاحة حمرا','التفاحة حمرا','The apple is red','وصف'],
+['الكرة كبيرة','الكورة كبيرة','الكورة كبيرة','The ball is big','وصف'],
+['أريد كوب ماء','عايز كوباية مية','أبغى كوب موية','I want a glass of water','طلب'],
+['القبعة على رأسي','الطاقية على راسي','القبعة على راسي','The cap is on my head','وصف'],
+['الطفل يأكل التفاحة','الطفل بياكل التفاحة','الطفل ياكل التفاحة','The child is eating the apple','جملة'],
+['السيارة سريعة جدًا','العربية سريعة خالص','السيارة سريعة مرة','The car is very fast','وصف'],
+['القمر ينير الليل','القمر بينوّر الليل','القمر ينوّر الليل','The moon lights up the night','جملة'],
+['المطر ينزل الآن','المطر بينزل دلوقتي','المطر ينزل الحين','The rain is falling now','جملة'],
+['أفتح الباب بلطف','بفتح الباب بلطف','أفتح الباب بهدوء','I open the door gently','جملة'],
+['أنا أحب القطة','أنا بحب القطة','أنا أحب القطة','I love the cat','شعور'],
+['الشجرة كبيرة جدًا','الشجرة كبيرة خالص','الشجرة كبيرة مرة','The tree is very big','وصف'],
+['الحذاء جديد تمامًا','الجزمة جديدة خالص','الحذاء جديد مرة','The shoe is brand new','وصف'],
+['أريد أن آكل الآن','عايز آكل دلوقتي','أبغى آكل الحين','I want to eat now','طلب'],
+['أشرب العصير كل صباح','بشرب العصير كل صباح','أشرب العصير كل صباح','I drink juice every morning','جملة'],
+['أذهب إلى البيت الآن','بروح البيت دلوقتي','أروح البيت الحين','I go home now','جملة'],
+['أفتح النافذة في الصباح','بفتح الشباك في الصبح','أفتح الشباك في الصباح','I open the window in the morning','جملة'],
+['أضع الحقيبة على الكرسي','بحط الشنطة على الكرسي','أحط الشنطة على الكرسي','I put the bag on the chair','جملة'],
+['هل نلعب بالبالون معًا؟','نلعب بالبالونة مع بعض؟','نلعب بالبالون مع بعض؟','Shall we play with the balloon?','سؤال'],
+['أشم الزهرة في الحديقة','بشم الوردة في الجنينة','أشم الوردة في الحديقة','I smell the flower in the garden','جملة'],
+['أسمع صوت العصفور الجميل','بسمع صوت العصفورة الحلو','أسمع صوت العصفور الحلو','I hear the pretty song of the bird','جملة'],
+['أرى السمكة في الماء','بشوف السمكة في المية','أشوف السمكة في الماء','I see the fish in the water','جملة'],
+['أحب اللعب مع ماما','بحب اللعب مع ماما','أحب اللعب مع أمي','I love playing with my mother','شعور'],
+];
+// صورة مستقلة لكل عبارة (من مكتبة الصور)
+const PH_PIC=['water', 'ball', 'fork', 'door_open', 'sleepbed', 'sun', 'dog', 'milk', 'apple', 'bigball', 'cup', 'cap', 'eats', 'car', 'moon', 'rain', 'opens', 'kitten', 'tree', 'shoe', 'rice', 'juice', 'house', 'window', 'bag', 'balloon', 'flower', 'bird', 'fish', 'heart'];
 const RHYMES=[["النحلة الصغيرة", ["طارت النحلة في الصباح", "تبحث عن زهرة بعطر فوّاح", "قالت: زز زز", "أنا نحلة مجتهدة"], "The Little Bee", ["The bee flew out in the morning", "Looking for a flower with a sweet scent", "She said: bzz bzz", "I am a hard-working bee"]], ["القطار", ["قطارنا يسير تشو تشو", "والعجلات تدور دو دو", "يصل إلى المحطة", "ويقف بهدوء"], "The Train", ["Our train goes choo choo", "The wheels go round and round", "It reaches the station", "And stops quietly"]], ["غسل اليدين", ["أغسل يدي بالماء والصابون", "وأعدّ واحدًا واثنين وثلاثة", "ثم أجففهما بالمنشفة", "وأضحك سعيدًا"], "Washing Hands", ["I wash my hands with water and soap", "I count one, two, three", "Then I dry them with a towel", "And laugh happily"]], ["المطر", ["نزل المطر تق تق تق", "على النافذة والطريق", "أخذتُ مظلتي وخرجت", "أسمع الصوت وأبتسم"], "The Rain", ["The rain falls tap tap tap", "On the window and the road", "I took my umbrella and went out", "I hear the sound and smile"]], ["الأرانب", ["أرنب صغير يقفز عاليًا", "وأرنب آخر يجري إلى الأمام", "قفزة، قفزتان، ثلاث قفزات", "وننام جميعًا"], "The Rabbits", ["A little rabbit jumps up high", "Another rabbit runs ahead", "One jump, two jumps, three jumps", "And we all go to sleep"]]];
 const PLAN=[["الأسبوع ١", "أصوات الحيوانات: خمس دقائق يوميًا. كرّروا الصوت بحماس.", ["sounds"], "Week 1", "Animal sounds: five minutes a day. Repeat each sound with energy."], ["الأسبوع ٢", "الحيوانات والفواكه: ثلاث كلمات جديدة يوميًا.", ["animals", "fruits"], "Week 2", "Animals and fruits: three new words a day."], ["الأسبوع ٣", "أعضاء الجسم والبيت والأفعال، مع نشيد واحد.", ["body", "house", "actions"], "Week 3", "Body parts, home and actions, with one rhyme."], ["الأسبوع ٤", "الطعام والملابس، ثم عبارات الطلب والتحية من كلمتين.", ["food", "clothes", "two"], "Week 4", "Food and clothes, then two-word requests and greetings."], ["الأسبوع ٥", "المركبات والطبيعة، ثم الأسئلة: ما هذا؟ أين؟ من؟", ["vehicles", "nature"], "Week 5", "Vehicles and nature, then questions: What is this? Where? Who?"], ["الأسبوع ٦", "الألوان والأشكال، ثم جمل قصيرة: الفاعل ثم الفعل.", ["colors", "shapes"], "Week 6", "Colors and shapes, then short sentences: subject, then verb."], ["الأسبوع ٧", "الأعداد والأضداد.", ["numbers", "opp"], "Week 7", "Numbers and opposites."], ["الأسبوع ٨", "مراجعة وتقرير للطبيب.", [], "Week 8", "Review and a report for the doctor."]];
 const TIPS=[["كيف نبدأ؟", "عشر دقائق يوميًا في وقت هادئ. اجلسوا بجانب الطفل.", "How do we start?", "Ten minutes a day at a quiet time. Sit next to the child."], ["لا تضغطوا", "لا تطلبوا الكلمة أكثر من مرتين. إن لم يتكلم فقولوها أنتم وانتقلوا.", "Do not pressure", "Do not ask for a word more than twice. If the child does not speak, say it yourself and move on."], ["أنتم من يقدّر النطق", "اختاروا «نطقها جيدًا» أو «مرة أخرى». أنتم أدق من التعرّف الآلي على صوت الطفل.", "You judge the pronunciation", "Choose \"Said it well\" or \"Again\". You are more accurate than automatic recognition of a child's voice."], ["اللعب أولًا", "اجعلوا الصوت لعبة: السيارة تقول بيب بيب، والقطة تقول مياو.", "Play first", "Make sounds a game: the car says \"beep beep\" and the cat says \"meow\"."], ["وسّعوا كلامه", "إذا قال «ماء» قولوا «تريد ماء». أضيفوا كلمة واحدة فقط.", "Build on what the child says", "If the child says \"water\", say \"you want water\". Add only one word."], ["الشاشة وحدها لا تكفي", "التطبيق يدعم وقتكم مع الطفل. لا تتركوا الطفل وحده معه، وحدّدوا الوقت.", "A screen alone is not enough", "The app supports your time with the child. Do not leave the child alone with it, and limit the time."], ["اللهجة", "اختاروا اللهجة التي تتكلمون بها في البيت لتسمعوا الكلمات بها. الكتابة الرئيسة بالفصحى المبسطة.", "Dialect", "Choose the dialect you speak at home to hear the words in it. The main written text is simple Standard Arabic."]];
@@ -47,7 +75,7 @@ const FLAGS=[["لا ينطق كلمات بعد عمر ١٨ شهرًا", "No word
 // ===== اسم التطبيق: يتغير من هنا فقط (ثم شغّل rename.py لملف manifest) =====
 const APP={ar:'بذور الكلام',en:'Buthoor Al-Kalam',key:'buthoor'};
 
-// ===== وحدات إضافية. مسودة للمراجعة من الطبيبة قبل النشر =====
+// ===== وحدات إضافية =====
 // خطوات الأصوات: كلمات تبدأ بمجموعة صوتية واحدة، من الأسهل إلى الأصعب
 CATS.push(
 {id:'ss1',ar:'أصوات الشفتين: ب م',en:'Lip sounds: b m',color:'#c7746a',lvl:4,w:[
