@@ -21,7 +21,7 @@ const total=()=>ALLI().length;
 const masteredCount=()=>Object.keys(S.mastered).length;
 // ---------- صوت ----------
 let CLIPIDX=null,CLIPBUF=null,CLIPURL={},CLIPEL=null;
-function loadClips(){if(CLIPIDX)return CLIPIDX;CLIPIDX=fetch('clips.json').then(r=>r.json()).then(j=>{CLIPMAP=j;return fetch('clips.bin')}).then(r=>r.arrayBuffer()).then(b=>{CLIPBUF=b;return true}).catch(()=>false);return CLIPIDX}
+function loadClips(){if(CLIPIDX)return CLIPIDX;CLIPIDX=fetch('clips.json').then(r=>r.json()).then(j=>{CLIPMAP=j;return fetch(j.bin||'clips.bin')}).then(r=>r.arrayBuffer()).then(b=>{CLIPBUF=b;return true}).catch(()=>false);return CLIPIDX}
 let CLIPMAP=null;
 function clipUrl(nm){if(CLIPURL[nm])return CLIPURL[nm];const e=CLIPMAP&&CLIPMAP.clips&&CLIPMAP.clips[nm];if(!e||!CLIPBUF)return null;CLIPURL[nm]=URL.createObjectURL(new Blob([CLIPBUF.slice(e[0],e[0]+e[1])],{type:CLIPMAP.mime||'audio/mpeg'}));return CLIPURL[nm]}
 function speak(text,lang,rate=.8){if(!S.sound)return false;const isAr=String(lang).slice(0,2)==='ar';const key=isAr?'ar':'en';
