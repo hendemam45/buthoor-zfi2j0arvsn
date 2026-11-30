@@ -20,7 +20,15 @@ const masteredCount=()=>Object.keys(S.mastered).length;
 // ---------- صوت ----------
 let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function speak(text,lang,rate=.8){if(!S.sound)return false;try{if(!('speechSynthesis' in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;const v=voices.find(v=>v.lang===lang)||voices.find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){return false}}
+const normT=t=>String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\s.,،؟?!:]+/g,' ').trim();
+let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'3-bclips-eg.pack'};
+function loadIdx(){if(!IDX)IDX=fetch('1-bclips-index.json').then(r=>r.json()).catch(()=>({}));return IDX}
+function getPack(n){if(!PK[n])PK[n]=fetch((PF[n]||('bclips-'+n+'.pack'))).then(r=>r.arrayBuffer());return PK[n]}
+function speak(text,lang,rate=.8){if(!S.sound)return false;
+ const order=lang==='en-US'?['en']:lang==='ar-EG'?['eg','ar']:(S.dia==='gu'?['gu','ar']:['ar']);
+ (async()=>{try{const ix=await loadIdx();const k=normT(text);let hit=null;for(const p of order){if(ix[p]&&ix[p][k]){hit=[p,ix[p][k]];break}}
+ if(!hit)return;const buf=await getPack(hit[0]);const e=hit[1];const u=URL.createObjectURL(new Blob([buf.slice(e[0],e[0]+e[1])],{type:'audio/mpeg'}));
+ if(AUD){try{AUD.pause()}catch(_){}}AUD=new Audio(u);AUD.playbackRate=rate<.7?.75:1;AUD.onended=()=>URL.revokeObjectURL(u);await AUD.play()}catch(_){}})();return true}
 function say(it){if(S.lang==='en'){return speak(it.en,'en-US')}
  if(S.dia==='gu')return speak(it.gu,'ar-SA');if(S.dia==='eg')return speak(it.eg,'ar-EG');return speak(it.ar,'ar-SA')}
 function beep(ok){if(!S.sound)return;try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.value=.08;o.start();o.stop(c.currentTime+(ok?.18:.25));setTimeout(()=>c.close(),400)}catch(e){}}
