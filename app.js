@@ -21,6 +21,7 @@ const masteredCount=()=>Object.keys(S.mastered).length;
 let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const normT=t=>String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\s.,،؟?!:]+/g,' ').trim();
+const STAR=(sz=34)=>{const i='st'+Math.floor(Math.random()*1e6);return `<svg class="ob ui" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${i}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f5b52e"/><stop offset="1" stop-color="#d98a12"/></linearGradient><radialGradient id="${i}b" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M32 4l8.2 17.4 19 2.3-14 13 3.7 18.8L32 46.4 15.1 55.5l3.7-18.8-14-13 19-2.3z" fill="url(#${i}a)" stroke="#c9801a" stroke-width="2" stroke-linejoin="round"/><path d="M32 4l8.2 17.4 19 2.3-14 13 3.7 18.8L32 46.4 15.1 55.5l3.7-18.8-14-13 19-2.3z" fill="url(#${i}b)"/></svg>`};
 let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'3-bclips-eg.pack'};
 function loadIdx(){if(!IDX)IDX=fetch('1-bclips-index.json').then(r=>r.json()).catch(()=>({}));return IDX}
 function getPack(n){if(!PK[n])PK[n]=fetch((PF[n]||('bclips-'+n+'.pack'))).then(r=>r.arrayBuffer());return PK[n]}
@@ -45,7 +46,7 @@ function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().sli
 // ---------- الشاشات ----------
 const V={};
 function head(title,back){return `<header class="top">${back?`<button class="back" data-go="${back}" aria-label="${L('رجوع','Back')}">${S.lang==='en'?'‹':'›'}</button>`:''}<h1 class="${(title===APP.ar||title===APP.en)?'logo-h':''}">${title}</h1></header>`}
-function tabs(cur){const t=[['home','home',L('الرئيسية','Home')],['games','games',L('ألعاب','Games')],['album','medal',L('ملصقاتي','Stickers')],['plan','calendar',L('الخطة','Plan')],['parent','parent',L('الأهل','Parents')]];return `<nav class="tabs">${t.map(x=>`<button data-go="${x[0]}" class="${cur===x[0]?'on':''}"><span>${ui(x[1],34)}</span>${x[2]}</button>`).join('')}</nav>`}
+function tabs(cur){const t=[['home','home',L('الرئيسية','Home')],['games','games',L('ألعاب','Games')],['album','medal',L('ملصقاتي','Stickers')],['plan','calendar',L('الخطة','Plan')],['parent','parent',L('الأهل','Parents')]];return `<nav class="tabs">${t.map(x=>`<button data-go="${x[0]}" class="${cur===x[0]?'on':''}"><span>${x[1]==='medal'?STAR(34):ui(x[1],34)}</span>${x[2]}</button>`).join('')}</nav>`}
 V.welcome=()=>`<main class="center"><div class="hero">${mascot(300,'cheer')}</div><h1 class="big">${L(APP.ar,APP.en)}</h1><p class="lead">${L('تكلّم معي، وردّد بعدي','Talk with me, say it after me')}</p>
 <div class="card"><h3>${L('لغة التطبيق','App language')}</h3><div class="chips"><button class="chip ${S.lang==='ar'?'on':''}" data-set="lang:ar">العربية</button><button class="chip ${S.lang==='en'?'on':''}" data-set="lang:en">English</button></div></div>
 <div class="card"><h3>${L('لهجة الصوت','Voice dialect')}</h3><div class="chips"><button class="chip ${S.dia==='eg'?'on':''}" data-set="dia:eg">${L('مصرية','Egyptian')}</button><button class="chip ${S.dia==='gu'?'on':''}" data-set="dia:gu">${L('خليجية','Gulf')}</button><button class="chip ${S.dia==='fu'?'on':''}" data-set="dia:fu">${L('فصحى','Standard')}</button></div><small>${L('النص المكتوب بالفصحى المبسطة. اللهجة للاستماع والمساعدة.','Written text is simple Standard Arabic. The dialect is for listening.')}</small></div>
@@ -118,7 +119,7 @@ V.game=type=>{if(!G||G.type!==type)newGame(type);
  else if(type==='build'){const q=G.q;body=`<p class="prog" dir="ltr">${ad(G.r)} / ${ad(G.n)}</p><div class="center"><small>${L('رتّب الكلمات لتكوّن جملة','Order the words')}: ${S.lang==='en'?q.ph[3]:''}</small></div><div class="slot">${q.chosen.map(e=>`<span class="chipw">${e.w}</span>`).join('')||'&nbsp;'}</div><div class="chips">${q.pool.map((e,k)=>`<button class="chipw ${q.used.includes(k)?'used':''}" data-act="pw" data-i="${k}">${e.w}</button>`).join('')}</div><div class="row"><button class="btn sm alt" data-act="clear">${L('مسح','Clear')}</button></div>`}
  return head(titles[type],'games')+`<main>${body}</main>`+tabs('games')};
 // ---------- الملصقات ----------
-function medal(c,n){const F={'#5f8a4d':'none','#d9824b':'none','#c9a043':'none','#8a7aa6':'none','#c7746a':'none'};const lock=!F[c];return `<span class="mdl ${lock?'lk':''}">${OB('u_medal',72)}<i>${n}</i></span>`.replace('<img ',`<img style="filter:${lock?'grayscale(1) opacity(.55)':F[c]}" `)}
+function medal(c,n){const F={'#5f8a4d':'none','#d9824b':'none','#c9a043':'none','#8a7aa6':'none','#c7746a':'none'};const lock=!F[c];return `<span class="mdl ${lock?'lk':''}">${STAR(72)}<i>${n}</i></span>`.replace('<img ',`<img style="filter:${lock?'grayscale(1) opacity(.55)':F[c]}" `)}
 const BADGES=[[5,'#5f8a4d'],[20,'#d9824b'],[50,'#c9a043'],[100,'#8a7aa6']];
 V.album=()=>head(L('ملصقاتي','My stickers'))+`<main><div class="card"><h3>${L('الأوسمة','Badges')}</h3><div class="medals">${BADGES.map(b=>{const got=masteredCount()>=b[0];return `<div class="medal ${got?'':'lock'}">${medal(got?b[1]:'#cfc4ae',b[0])}<small>${b[0]} ${L('كلمة','words')}</small></div>`}).join('')}<div class="medal ${streak()>=3?'':'lock'}">${medal(streak()>=3?'#c7746a':'#cfc4ae','3')}<small>${L('٣ أيام متتالية','3-day streak')}</small></div></div></div>
 ${CATS.map(c=>{const w=items('cat',c.id);return `<div class="card"><h3 style="color:${c.color}">${L(c.ar,c.en)} · ${catProg(c.id)[0]}/${w.length}</h3><div class="stick">${w.map(it=>S.mastered[it.id]?`<div class="st" style="--c:${c.color}">${pic(it.icon,44)}</div>`:`<div class="st lock">?</div>`).join('')}</div></div>`}).join('')}</main>`+tabs('album');
@@ -129,7 +130,7 @@ V.plan=()=>head(L('خطة ٨ أسابيع','8-week plan'))+`<main><div class="ca
 // ---------- الأهل ----------
 let gate=null,unlocked=false;
 V.parent=()=>{if(!unlocked){if(!gate){const a=3+Math.floor(Math.random()*6),b=3+Math.floor(Math.random()*6);gate={a,b}}
- return head(L('للأهل فقط','For parents'))+`<main class="center"><div class="card"><h3>${L('سؤال للأهل','Question for parents')}</h3><p class="lead" dir="ltr" style="text-align:center">${gate.a} × ${gate.b} = ?</p><input id="gin" type="number" inputmode="numeric" class="inp" aria-label="answer"><button class="btn" data-act="gate">${L('فتح','Open')}</button><small id="gerr"></small></div></main>`+tabs('parent')}
+ return head(L('للأهل فقط','For parents'))+`<main class="center"><div class="card"><h3>${L('سؤال للأهل','Question for parents')}</h3><p class="lead" dir="ltr" style="text-align:center">${ad(gate.a)} × ${ad(gate.b)} = ؟</p><input id="gin" type="text" inputmode="numeric" class="inp" aria-label="answer"><button class="btn" data-act="gate">${L('فتح','Open')}</button><small id="gerr"></small></div></main>`+tabs('parent')}
  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);days.push([k.slice(5),(S.days[k]||{}).min||0])}
  const mx=Math.max(10,...days.map(d=>d[1]));const needs=Object.entries(S.again).filter(([id])=>!S.mastered[id]).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id])=>ALLI().find(x=>x.id===id)).filter(Boolean);
  return head(L('تقرير الأهل','Parent report'))+`<main>
@@ -157,7 +158,7 @@ function rerender(){route()}
 function mark(good){const it=items(CUR.kind,CUR.id)[CUR.i];if(!it)return;
  if(good){S.mastered[it.id]=1;delete S.again[it.id];log(0,1);beep(true)}else{S.again[it.id]=(S.again[it.id]||0)+1;beep(false)}save();
  const its=items(CUR.kind,CUR.id);const nxt=CUR.i+1;const back=CUR.kind==='cat'?`cat/${CUR.id}`:`list/${CUR.kind}`;
- if(good){const el=$('#say');if(el)el.innerHTML=twemojify(`<span class="pop">${(it.icon?pic(it.icon,80):ui('medal',80))}</span> ${L('ملصق جديد!','New sticker!')}`)}
+ if(good){const el=$('#say');if(el)el.innerHTML=twemojify(`<span class="pop">${(it.icon?pic(it.icon,80):STAR(80))}</span> ${L('ملصق جديد!','New sticker!')}`)}
  setTimeout(()=>{if(nxt<its.length)go(`learn/${CUR.kind}/${CUR.kind==='cat'?CUR.id+'/':''}${nxt}`);else go(back)},good?900:250)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act],[data-set]');if(!t)return;
  if(t.dataset.go){go(t.dataset.go);return}
@@ -177,7 +178,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-
  else if(a==='mdone'){S.motor[t.dataset.id]=(S.motor[t.dataset.id]||0)+1;log(1,0);save();if(MT){clearInterval(MT);MT=null}beep(true);const i=MOTOR.findIndex(x=>x.id===t.dataset.id);go(i+1<MOTOR.length?'mex/'+MOTOR[i+1].id:'motor')}
  else if(a==='day'){const k=t.dataset.k;S.plan[k]=!S.plan[k];save();rerender()}
  else if(a==='rhyme'){const r=RHYMES[+t.dataset.i];S.lang==='en'?speak(r[3].join('. '),'en-US',.75):speak(r[1].join('. '),'ar-SA',.75)}
- else if(a==='gate'){const v=+($('#gin').value);if(gate&&v===gate.a*gate.b){unlocked=true;rerender()}else{$('#gerr').textContent=L('إجابة غير صحيحة','Wrong answer');gate=null}}
+ else if(a==='gate'){const v=+($('#gin').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(gate&&v===gate.a*gate.b){unlocked=true;rerender()}else{$('#gerr').textContent=L('إجابة غير صحيحة','Wrong answer');gate=null}}
  else if(a==='lock'){unlocked=false;gate=null;rerender()}
  else if(a==='print'){window.print()}
  else if(a==='reset'){if(t.dataset.sure){S=Object.assign({},def);save();unlocked=false;go('')}else{t.dataset.sure=1;t.textContent=L('اضغط مرة أخرى للتأكيد','Tap again to confirm')}}
