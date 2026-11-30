@@ -235,3 +235,5 @@ small,.note,.prog{color:var(--muted)}
 #app.scrin>main,#app.scrin>.center{animation:scrIn .28s cubic-bezier(.22,.8,.3,1) both}
 #app.scrin>header.top{animation:scrIn .22s ease-out both}
 @media (prefers-reduced-motion:reduce){#app.scrin>*{animation:none}}
+
+.tabs button svg{display:block;color:#8d7d66;transition:color .2s,transform .2s}.tabs button.on svg{color:#2f5d46;transform:translateY(-1px)}.tabs button.on svg path[d^='m12'],.tabs button.on svg path[d^='M3.5'],.tabs button.on svg rect{fill:rgba(47,93,70,.14)}
