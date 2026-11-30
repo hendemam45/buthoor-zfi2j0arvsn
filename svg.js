@@ -1,4 +1,4 @@
-// Illustrations: Twemoji (CC-BY 4.0, graphics (c) Twitter/jdecked) + custom glossy SVG + mascot
+// Illustrations
 const AN={cat:'1f408',dog:'1f415',cow:'1f404',sheep:'1f411',horse:'1f40e',lion:'1f981',rooster:'1f413',duck:'1f986',rabbit:'1f407',elephant:'1f418',fish:'1f41f',bird:'1f426',camel:'1f42a',giraffe:'1f992',turtle:'1f422',bee:'1f41d',fox:'1f98a',frog:'1f438'};
 const ecode=e=>[...e].filter(c=>c.codePointAt(0)!==0xfe0f).map(c=>c.codePointAt(0).toString(16)).join('-');
 const tw=(c,s=64,cls='')=>`<img class="tw ${cls}" src="tw/${c}.svg" width="${s}" height="${s}" alt="" draggable="false">`;
