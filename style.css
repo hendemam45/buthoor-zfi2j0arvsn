@@ -230,3 +230,8 @@ small,.note,.prog{color:var(--muted)}
 .g3>*{min-width:0}
 .opt .ob,.opt .pw{max-width:100%}.opt .ob{height:auto}.opt{overflow:hidden}
 .mcard{min-width:0;overflow:hidden}.mcard .ob{max-width:100%;height:auto}
+
+@keyframes scrIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#app.scrin>main,#app.scrin>.center{animation:scrIn .28s cubic-bezier(.22,.8,.3,1) both}
+#app.scrin>header.top{animation:scrIn .22s ease-out both}
+@media (prefers-reduced-motion:reduce){#app.scrin>*{animation:none}}
