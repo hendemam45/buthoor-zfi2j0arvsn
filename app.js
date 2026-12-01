@@ -28,8 +28,8 @@ else if(n==='games')g=`<defs>${d('#69c8b8','#2a8a7d')}</defs><path d="M16 22h32c
 else if(n==='calendar')g=`<defs>${d('#ffb86b','#e0782a')}</defs><rect x="8" y="12" width="48" height="44" rx="8" fill="#fffaf0" stroke="#d9b98a" stroke-width="2"/><path d="M8 20a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v8H8z" fill="url(#${i})" stroke="#c0661c" stroke-width="2" stroke-linejoin="round"/><rect x="19" y="5" width="6" height="14" rx="3" fill="#8d6137"/><rect x="39" y="5" width="6" height="14" rx="3" fill="#8d6137"/><path d="M21 43l8 7 15-16" fill="none" stroke="#3f9d75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 else g=`<defs>${d('#f08aa6','#c24a6c')}${d('#9fd3ff','#4b8fd8').replace(i,i+'b')}</defs><path d="M32 4l22 8v18c0 14-9 25-22 30C19 55 10 44 10 30V12z" fill="url(#${i}b)" stroke="#2f6aab" stroke-width="2" stroke-linejoin="round"/><path d="M32 45S19 37 19 28c0-5 4-8 8-8 3 0 5 1.500 5 4 0-2.500 2-4 5-4 4 0 8 3 8 8 0 9-13 17-13 17z" fill="url(#${i})" stroke="#9c3556" stroke-width="2" stroke-linejoin="round"/>`;
 return `<svg class="ob ui" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`};
-let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'3-bclips-eg.pack',gu:'4-bclips-gu.pack',en:'1-bclips-en.pack'};
-function loadIdx(){if(!IDX)IDX=fetch('2-bclips-index.json').then(r=>r.json()).catch(()=>({}));return IDX}
+let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'62-3-bclips-eg.pack',gu:'63-4-bclips-gu.pack',en:'1-bclips-en.pack'};
+function loadIdx(){if(!IDX)IDX=fetch('2-bclips-index.json?v=4').then(r=>r.json()).catch(()=>({}));return IDX}
 function getPack(n){if(!PK[n])PK[n]=fetch((PF[n]||('bclips-'+n+'.pack'))).then(r=>r.arrayBuffer());return PK[n]}
 function speak(text,lang,rate=.8){if(!S.sound)return false;
  const order=lang==='en-US'?['en']:lang==='ar-EG'?['eg','ar']:(S.dia==='gu'?['gu','ar']:['ar']);
