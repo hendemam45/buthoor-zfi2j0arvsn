@@ -12,7 +12,7 @@ st.textContent=`
 .bfo .bfw{font-size:44px;font-weight:900;color:var(--gd)}
 @keyframes bfpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 @keyframes bfdot{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
-.bfstar{animation:bfpop .7s ease-out both;display:block;margin:0 auto}
+.bfstar{animation:bfpop .7s ease-out both;display:flex;justify-content:center;position:relative}
 .bfdot{position:absolute;left:50%;top:60px;width:12px;height:12px;border-radius:50%;animation:bfdot 1.4s ease-out infinite}
 .bfburst{position:relative;height:150px}
 .bfdemo{background:linear-gradient(#fff6e4,#fbe3bf);border:2px solid var(--line);border-radius:20px;margin:8px 0;padding:6px}
@@ -22,7 +22,7 @@ st.textContent=`
 .bfopt.ok{border-color:var(--g);background:#e6f4ea}.bfopt.no{border-color:#e9a89f;background:#fdecea}
 .bfstory{font-size:25px;line-height:2.1;text-align:center;font-weight:700;color:var(--t)}
 #bfprint{display:none}
-.bfpg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bfpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#bfprint{box-sizing:border-box;overflow-x:hidden}.bfcard img,.bfcard svg{max-width:100%;height:auto}
 .bfcard{border:2px dashed #999;border-radius:12px;padding:8px;text-align:center;break-inside:avoid;page-break-inside:avoid}
 .bfcard b{display:block;font-size:26px;margin-top:4px;color:#000}
 body.bfp #bfprint{display:block;position:fixed;inset:0;z-index:9998;background:#fff;overflow:auto;padding:14px}
@@ -33,7 +33,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const strip=t=>String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,'');
 function ov(html){closeOv();const o=document.createElement('div');o.className='bfo';o.id='bfo';o.innerHTML=html;document.body.appendChild(o);return o}
 function closeOv(){const o=document.getElementById('bfo');if(o)o.remove()}
-function iconOf(w){const k=strip(w);const it=ALL().find(x=>strip(x.ar)===k);return it?it.icon:null}
+function iconOf(w){const k=strip(w);const it=ALLI().find(x=>strip(x.ar)===k);return it?it.icon:null}
 
 /* robustness: a failed pack download must not stay cached */
 getPack=function(n){if(!PK[n])PK[n]=fetch(PF[n]||('bclips-'+n+'.pack')).then(r=>{if(!r.ok)throw new Error('pack');return r.arrayBuffer()}).catch(e=>{delete PK[n];throw e});return PK[n]};
@@ -74,7 +74,7 @@ function flash(){const m=ALLI().filter(x=>S.mastered[x.id]);
  let p=document.getElementById('bfprint');if(!p){p=document.createElement('div');p.id='bfprint';document.body.appendChild(p)}
  p.innerHTML=`<div class="bfnoprint" style="display:flex;gap:8px;margin-bottom:12px"><button class="btn sm" data-bf="doprint">${L('طباعة / PDF','Print / PDF')}</button><button class="btn sm alt" data-bf="closeprint">${L('إغلاق','Close')}</button></div>
  <h2 style="text-align:center;margin:0 0 10px">${L('بطاقات الكلمات المتقنة','Mastered word cards')}</h2>
- ${m.length?`<div class="bfpg">${m.map(it=>`<div class="bfcard">${it.icon?pic(it.icon,84):''}<b>${esc(it.ar)}</b></div>`).join('')}</div>`:`<p style="text-align:center;font-size:20px">${L('لم يتقن الطفل كلمات بعد. ابدأوا بالتعلم ثم عودوا لطباعة البطاقات.','No mastered words yet. Learn a few, then come back.')}</p>`}`;
+ ${m.length?`<div class="bfpg">${m.map(it=>`<div class="bfcard">${it.icon?pic(it.icon,72):''}<b>${esc(it.ar)}</b></div>`).join('')}</div>`:`<p style="text-align:center;font-size:20px">${L('لم يتقن الطفل كلمات بعد. ابدأوا بالتعلم ثم عودوا لطباعة البطاقات.','No mastered words yet. Learn a few, then come back.')}</p>`}`;
  document.body.classList.add('bfp')}
 function summary(){const days=[];let sum=0;for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);sum+=(S.days[d.toISOString().slice(0,10)]||{}).min||0}
  const needs=Object.entries(S.again).filter(([id])=>!S.mastered[id]).slice(0,5).map(([id])=>ALLI().find(x=>x.id===id)).filter(Boolean).map(x=>x.ar);
@@ -113,7 +113,7 @@ function storyList(){return head(L('حكايات قصيرة','Short stories'),'h
  <div class="grid">${STORIES.map(s=>`<button class="wcard ${S.bfs[s.id]?'ok':''}" data-bf="so" data-id="${s.id}"><div class="pic">${pic(iconOf(s.pic)||'',84)}</div><b>${s.t}</b></button>`).join('')}</div></main>`+tabs('home')}
 function storyView(){const s=STORIES.find(x=>x.id===SQ.id);
  if(SQ.n>=s.q.length){const good=SQ.ok>=2;if(good){S.bfs[s.id]=1;save()}
-  return head(s.t,'home')+`<main class="center"><div class="card"><div style="text-align:center">${STAR(90)}</div><h2>${good?L('أحسنت! فهمتَ الحكاية','Well done! You understood the story'):L('اقتربتَ! اسمعوا الحكاية مرة أخرى','Close! Listen to the story again')}</h2><p>${L('الإجابات الصحيحة: ','Correct answers: ')}${ad(SQ.ok)} / ${ad(s.q.length)}</p></div><button class="btn" data-bf="sl">${L('كل الحكايات','All stories')}</button><button class="btn alt" data-bf="so" data-id="${s.id}">${L('أعد الحكاية','Again')}</button></main>`+tabs('home')}
+  return head(s.t,'home')+`<main class="center"><div class="card"><div style="display:flex;justify-content:center">${STAR(90)}</div><h2>${good?L('أحسنت! فهمتَ الحكاية','Well done! You understood the story'):L('اقتربتَ! اسمعوا الحكاية مرة أخرى','Close! Listen to the story again')}</h2><p>${L('الإجابات الصحيحة: ','Correct answers: ')}${ad(SQ.ok)} / ${ad(s.q.length)}</p></div><button class="btn" data-bf="sl">${L('كل الحكايات','All stories')}</button><button class="btn alt" data-bf="so" data-id="${s.id}">${L('أعد الحكاية','Again')}</button></main>`+tabs('home')}
  const q=s.q[SQ.n];const ans=SQ.pickd;
  return head(s.t,'home')+`<main class="center"><div class="card"><div class="bfstory">${s.x}</div></div><div class="card"><small>${L('السؤال ','Question ')}${ad(SQ.n+1)} / ${ad(s.q.length)}</small><h3 style="font-size:24px">${q[0]}</h3><div class="bfsq">${q[1].map((w,k)=>{let o=sOpt(w,k);if(ans!=null){if(k===q[2])o=o.replace('class="bfopt"','class="bfopt ok" disabled');else if(k===ans)o=o.replace('class="bfopt"','class="bfopt no" disabled');else o=o.replace('class="bfopt"','class="bfopt" disabled')}return o}).join('')}</div>${ans!=null?`<button class="btn" data-bf="sn">${L('التالي','Next')}</button>`:''}</div></main>`+tabs('home')}
 const _home=V.home;
