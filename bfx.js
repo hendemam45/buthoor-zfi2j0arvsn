@@ -62,11 +62,11 @@ const _mark=mark;
 mark=function(good){const kind=CUR.kind,id=CUR.id;_mark(good);if(!good)return;
  const key=kind==='cat'?id:kind;const its=items(kind,id);
  if(its.length&&its.every(x=>S.mastered[x.id])&&!S.cel[key]){S.cel[key]=1;
-  let title=L('أتممتَ مجموعة كاملة!','You finished a whole set!'),sub='';
+  let title=L('أتممت مجموعة كاملة!','You finished a whole set!'),sub='';
   const c=kind==='cat'?CATS.find(x=>x.id===id):null;
-  sub=c?L('أتقنتَ كل كلمات «'+c.ar+'».','You mastered every word in '+c.en+'.'):(kind==='letters'?L('أتقنتَ كل الحروف.','You mastered all the letters.'):L('أتقنتَ كل العبارات.','You mastered all the phrases.'));
+  sub=c?L('أتقنت كل كلمات «'+c.ar+'».','You mastered every word in '+c.en+'.'):(kind==='letters'?L('أتقنت كل الحروف.','You mastered all the letters.'):L('أتقنت كل العبارات.','You mastered all the phrases.'));
   const lv=LEVELS.find(l=>l.cats&&l.cats.includes(id));
-  if(lv&&lv.cats.every(cid=>items('cat',cid).every(x=>S.mastered[x.id]))&&!S.cel['L'+lv.n]){S.cel['L'+lv.n]=1;title=L('أتممتَ المستوى '+ad(lv.n)+'!','Level '+lv.n+' complete!');sub=L(lv.ar,lv.en)}
+  if(lv&&lv.cats.every(cid=>items('cat',cid).every(x=>S.mastered[x.id]))&&!S.cel['L'+lv.n]){S.cel['L'+lv.n]=1;title=L('أتممت المستوى '+ad(lv.n)+'!','Level '+lv.n+' complete!');sub=L(lv.ar,lv.en)}
   save();setTimeout(()=>celebrate(title,sub),1000)}};
 
 /* ---------- 3) printable flashcards, 4) share summary ---------- */
@@ -113,7 +113,7 @@ function storyList(){return head(L('حكايات قصيرة','Short stories'),'h
  <div class="grid">${STORIES.map(s=>`<button class="wcard ${S.bfs[s.id]?'ok':''}" data-bf="so" data-id="${s.id}"><div class="pic">${pic(iconOf(s.pic)||'',84)}</div><b>${s.t}</b></button>`).join('')}</div></main>`+tabs('home')}
 function storyView(){const s=STORIES.find(x=>x.id===SQ.id);
  if(SQ.n>=s.q.length){const good=SQ.ok>=2;if(good){S.bfs[s.id]=1;save()}
-  return head(s.t,'home')+`<main class="center"><div class="card"><div style="display:flex;justify-content:center">${STAR(90)}</div><h2>${good?L('أحسنت! فهمتَ الحكاية','Well done! You understood the story'):L('اقتربتَ! اسمعوا الحكاية مرة أخرى','Close! Listen to the story again')}</h2><p>${L('الإجابات الصحيحة: ','Correct answers: ')}${ad(SQ.ok)} / ${ad(s.q.length)}</p></div><button class="btn" data-bf="sl">${L('كل الحكايات','All stories')}</button><button class="btn alt" data-bf="so" data-id="${s.id}">${L('أعد الحكاية','Again')}</button></main>`+tabs('home')}
+  return head(s.t,'home')+`<main class="center"><div class="card"><div style="display:flex;justify-content:center">${STAR(90)}</div><h2>${good?L('أحسنت! فهمت الحكاية','Well done! You understood the story'):L('اقتربت! اسمعوا الحكاية مرة أخرى','Close! Listen to the story again')}</h2><p>${L('الإجابات الصحيحة: ','Correct answers: ')}${ad(SQ.ok)} / ${ad(s.q.length)}</p></div><button class="btn" data-bf="sl">${L('كل الحكايات','All stories')}</button><button class="btn alt" data-bf="so" data-id="${s.id}">${L('أعد الحكاية','Again')}</button></main>`+tabs('home')}
  const q=s.q[SQ.n];const ans=SQ.pickd;
  return head(s.t,'home')+`<main class="center"><div class="card"><div class="bfstory">${s.x}</div></div><div class="card"><small>${L('السؤال ','Question ')}${ad(SQ.n+1)} / ${ad(s.q.length)}</small><h3 style="font-size:24px">${q[0]}</h3><div class="bfsq">${q[1].map((w,k)=>{let o=sOpt(w,k);if(ans!=null){if(k===q[2])o=o.replace('class="bfopt"','class="bfopt ok" disabled');else if(k===ans)o=o.replace('class="bfopt"','class="bfopt no" disabled');else o=o.replace('class="bfopt"','class="bfopt" disabled')}return o}).join('')}</div>${ans!=null?`<button class="btn" data-bf="sn">${L('التالي','Next')}</button>`:''}</div></main>`+tabs('home')}
 const _home=V.home;
