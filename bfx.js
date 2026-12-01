@@ -161,3 +161,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-bf]');if(!
 window.addEventListener('hashchange',()=>{closeOv();document.body.classList.remove('bfp');if(!/^#\/bfstory/.test(location.hash))SQ=null});
 rerender();
 })();
+
+;(function(){try{var s=document.createElement('script');s.src='care.js?v=1';document.body.appendChild(s)}catch(e){}})();
