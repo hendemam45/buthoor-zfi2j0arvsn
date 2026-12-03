@@ -36,7 +36,7 @@ function closeOv(){const o=document.getElementById('bfo');if(o)o.remove()}
 function iconOf(w){const k=strip(w);const it=ALLI().find(x=>strip(x.ar)===k);return it?it.icon:null}
 
 /* robustness: a failed pack download must not stay cached */
-getPack=function(n){if(!PK[n])PK[n]=fetch(PF[n]||('bclips-'+n+'.pack')).then(r=>{if(!r.ok)throw new Error('pack');return r.arrayBuffer()}).catch(e=>{delete PK[n];throw e});return PK[n]};
+getPack=function(n){if(!PK[n]){const p=PF[n]||('bclips-'+n+'.pack');const one=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('pack');return r.arrayBuffer()});PK[n]=(Array.isArray(p)?Promise.all(p.map(one)).then(bs=>{const tot=bs.reduce((a,b)=>a+b.byteLength,0),out=new Uint8Array(tot);let o=0;for(const b of bs){out.set(new Uint8Array(b),o);o+=b.byteLength}return out.buffer}):one(p)).catch(e=>{delete PK[n];throw e})}return PK[n]};
 
 /* ---------- 1) record and compare ---------- */
 let REC=null;

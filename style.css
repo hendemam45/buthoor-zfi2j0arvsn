@@ -251,3 +251,32 @@ small,.note,.prog{color:var(--muted)}
 .pcard small{font-size:14px;color:#8a6f52;text-align:center;line-height:1.3}
 @media (max-width:370px){.pcard b{font-size:17px}.pcard .pimg{min-height:96px}}
 .mdl.lk svg,.medal.lock svg{filter:grayscale(1) opacity(.55)}
+
+/* ===== الألعاب النطقية الأربعة (games2) ===== */
+.sil img,.sil .ob{filter:brightness(0) opacity(.72)}
+.agechip{display:inline-block;background:#eef6ef;color:var(--gd);border-radius:999px;padding:4px 16px;font-weight:800;margin:4px 0}
+.memx{display:grid;gap:8px}.memx.c3{grid-template-columns:repeat(3,1fr)}.memx.c4{grid-template-columns:repeat(4,1fr)}
+.m2card{height:92px;border:0;border-radius:20px;background:linear-gradient(160deg,#ffbb85,#ef8a45);box-shadow:0 5px 0 #c97b3a;color:#fff;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
+.m2card.up{background:linear-gradient(160deg,#fff,#fff6e6);box-shadow:0 5px 0 #e2d3b6}
+.m2card.ok{background:linear-gradient(160deg,#e9f9ef,#bfe8d0);box-shadow:0 5px 0 #5fb88f}
+.g2ask{border:3px solid var(--g);background:#f2faf5}
+.g2sent{font-size:28px;font-weight:900;color:var(--gd);text-align:center;margin:2px 0}
+.g2hint{color:#7a5a3a;font-size:15px}
+.pickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.pick2{position:relative;background:#fff;border:3px solid var(--line);border-radius:20px;padding:8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:108px;justify-content:center}
+.pick2 small{color:#7a5a3a;font-weight:800}
+.pick2.sel{border-color:var(--pd);background:#fff3e2;box-shadow:0 0 0 3px #ffd9ad}
+.pick2.done{border-color:var(--g);background:#eaf7ef;opacity:.7;cursor:default}
+.sentstrip{background:#fff;border:3px solid var(--g);border-radius:20px;padding:10px;margin:8px 0;text-align:center}
+.sentstrip b{font-size:24px;color:var(--gd);display:block;margin-bottom:2px}
+
+/* ===== اللعبتان الجديدتان: نفس ولا مختلف / صيد الصوت ===== */
+.sdwords{display:flex;gap:10px;justify-content:center;margin:10px 0 4px}
+.sdword{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 18px;font-size:24px;font-weight:900;color:var(--gd)}
+.g6letter{font-size:64px;font-weight:900;color:var(--gd);line-height:1.2}
+.g6tbar{height:12px;background:#f0e4d2;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.g6tbar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7fbf7f,#ef8a45);border-radius:999px;animation:g6t linear forwards}
+@keyframes g6t{from{width:100%}to{width:0%}}
+.g6head{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.g6ex{background:#fff;border:3px solid var(--g);border-radius:22px;padding:8px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gd)}
+.g6ex small{font-weight:800}

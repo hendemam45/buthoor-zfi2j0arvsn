@@ -28,9 +28,9 @@ else if(n==='games')g=`<defs>${d('#69c8b8','#2a8a7d')}</defs><path d="M16 22h32c
 else if(n==='calendar')g=`<defs>${d('#ffb86b','#e0782a')}</defs><rect x="8" y="12" width="48" height="44" rx="8" fill="#fffaf0" stroke="#d9b98a" stroke-width="2"/><path d="M8 20a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v8H8z" fill="url(#${i})" stroke="#c0661c" stroke-width="2" stroke-linejoin="round"/><rect x="19" y="5" width="6" height="14" rx="3" fill="#8d6137"/><rect x="39" y="5" width="6" height="14" rx="3" fill="#8d6137"/><path d="M21 43l8 7 15-16" fill="none" stroke="#3f9d75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 else g=`<defs>${d('#f08aa6','#c24a6c')}${d('#9fd3ff','#4b8fd8').replace(i,i+'b')}</defs><path d="M32 4l22 8v18c0 14-9 25-22 30C19 55 10 44 10 30V12z" fill="url(#${i}b)" stroke="#2f6aab" stroke-width="2" stroke-linejoin="round"/><path d="M32 45S19 37 19 28c0-5 4-8 8-8 3 0 5 1.500 5 4 0-2.500 2-4 5-4 4 0 8 3 8 8 0 9-13 17-13 17z" fill="url(#${i})" stroke="#9c3556" stroke-width="2" stroke-linejoin="round"/>`;
 return `<svg class="ob ui" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`};
-let IDX=null,PK={},AUD=null;const PF={ar:'2-bclips-ar.pack',eg:'62-3-bclips-eg.pack',gu:'63-4-bclips-gu.pack',en:'1-bclips-en.pack'};
+let IDX=null,PK={},AUD=null;const PF={ar:['2-bclips-ar.pack.1','2-bclips-ar.pack.2','2-bclips-ar.pack.3','2-bclips-ar.pack.4'],eg:'62-3-bclips-eg.pack',gu:'63-4-bclips-gu.pack',en:['1-bclips-en.pack.1','1-bclips-en.pack.2','1-bclips-en.pack.3','1-bclips-en.pack.4']};
 function loadIdx(){if(!IDX)IDX=fetch('2-bclips-index.json?v=4').then(r=>r.json()).catch(()=>({}));return IDX}
-function getPack(n){if(!PK[n])PK[n]=fetch((PF[n]||('bclips-'+n+'.pack'))).then(r=>r.arrayBuffer());return PK[n]}
+function getPack(n){if(!PK[n]){const p=PF[n]||('bclips-'+n+'.pack');PK[n]=Array.isArray(p)?Promise.all(p.map(u=>fetch(u).then(r=>r.arrayBuffer()))).then(bs=>{const tot=bs.reduce((a,b)=>a+b.byteLength,0),out=new Uint8Array(tot);let o=0;for(const b of bs){out.set(new Uint8Array(b),o);o+=b.byteLength}return out.buffer}):fetch(p).then(r=>r.arrayBuffer())}return PK[n]}
 function speak(text,lang,rate=.8){if(!S.sound)return false;
  const order=lang==='en-US'?['en']:lang==='ar-EG'?['eg','ar']:(S.dia==='gu'?['gu','ar']:['ar']);
  (async()=>{try{const ix=await loadIdx();const k=normT(text);let hit=null;for(const p of order){if(ix[p]&&ix[p][k]){hit=[p,ix[p][k]];break}}
@@ -102,7 +102,7 @@ V.mex=id=>{const m=MOTOR.find(x=>x.id===id);if(!m)return V.motor();if(MT){clearI
  return head(`${ad(i+1)} / ${ad(MOTOR.length)}`,'motor')+`<main class="center"><div class="bigpic" style="--c:#ef8a45">${pic(m.icon,150)}</div><h2 class="word" style="font-size:40px">${L(m.ar,m.en)}</h2><div class="card" style="text-align:start"><ol>${(S.lang==='en'?m.e:m.s).map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="timer" id="mt">${ad(m.sec)}</div><div class="row"><button class="btn sm" data-act="mstart" data-id="${m.id}">${L('ابدأ المؤقت','Start timer')}</button><button class="btn sm alt" data-act="mdone" data-id="${m.id}">${L('تم','Done')}</button></div></main>`};
 // ---------- الألعاب ----------
 V.games=()=>head(L('الألعاب','Games'))+`<main><div class="grid g1">
-${[['pick','picture',L('أين الصورة؟','Which picture?'),L('استمع واختر الصورة الصحيحة','Listen and choose the picture')],['sound','paw',L('من يقول؟','Who says it?'),L('اختر صوت الحيوان','Pick the animal sound')],['letter','abc',L('أول حرف','First letter'),L('بأي حرف يبدأ؟','Which letter does it start with?')],['odd','magnify',L('من لا ينتمي؟','Which one is different?'),L('اختر الصورة المختلفة','Pick the odd one out')],['memory','puzzle',L('أزواج الذاكرة','Memory pairs'),L('اقلب البطاقات وطابق','Flip and match')],['build','bricks',L('رتّب الجملة','Build the sentence'),L('رتّب الكلمات','Put the words in order')]].map(g=>`<button class="gcard" data-go="game/${g[0]}"><span class="gi">${ui(g[1],56)}</span><div><b>${g[2]}</b><small>${g[3]}</small></div></button>`).join('')}</div></main>`+tabs('games');
+${[['pick','picture',L('أين الصورة؟','Which picture?'),L('استمع واختر الصورة الصحيحة','Listen and choose the picture')],['sound','paw',L('من يقول؟','Who says it?'),L('اختر صوت الحيوان','Pick the animal sound')],['letter','abc',L('أول حرف','First letter'),L('بأي حرف يبدأ؟','Which letter does it start with?')],['odd','magnify',L('من لا ينتمي؟','Which one is different?'),L('اختر الصورة المختلفة','Pick the odd one out')],['memory','puzzle',L('أزواج الذاكرة','Memory pairs'),L('اقلب البطاقات وطابق','Flip and match')],['build','bricks',L('رتّب الجملة','Build the sentence'),L('رتّب الكلمات','Put the words in order')]].map(g=>`<button class="gcard" data-go="game/${g[0]}"><span class="gi">${ui(g[1],56)}</span><div><b>${g[2]}</b><small>${g[3]}</small></div></button>`).join('')+(window.G2LIST?G2LIST():'')}</div></main>`+tabs('games');
 let G=null;
 function newGame(type){G={type,r:0,n:8,ok:0,q:null,done:false};if(type==='memory'){G.n=1;G.cards=null}nextQ()}
 function nextQ(){if(G.type==='memory')return;if(G.r>=G.n){G.done=true;return}G.r++;
@@ -155,7 +155,7 @@ V.parent=()=>{if(!unlocked){if(!gate){const a=3+Math.floor(Math.random()*6),b=3+
 function route(){const h=(location.hash||'#/').slice(2);let [v,a,b,c]=h.split('/');
  if(!S.setup&&v!=='welcome'){v='welcome'}if(!v)v='home';
  if(v!=='game')G=G;
- let html;try{html=v==='welcome'?V.welcome():v==='home'?V.home():v==='cat'?V.cat(a):v==='list'?V.list(a):v==='learn'?V.learn(a,a==='cat'?b:'x',a==='cat'?c:(b==='x'?c:b)):v==='games'?V.games():v==='game'?V.game(a):v==='album'?V.album():v==='path'?V.path():v==='motor'?V.motor():v==='mex'?V.mex(a):v==='rhymes'?V.rhymes():v==='plan'?V.plan():v==='parent'?V.parent():V.home()}catch(e){html=`<main><p>${e.message}</p></main>`;console.error(e)}
+ let html;try{html=v==='welcome'?V.welcome():v==='home'?V.home():v==='cat'?V.cat(a):v==='list'?V.list(a):v==='learn'?V.learn(a,a==='cat'?b:'x',a==='cat'?c:(b==='x'?c:b)):v==='games'?V.games():v==='game'?V.game(a):v==='game2'?(V.game2?V.game2(a):V.games()):v==='album'?V.album():v==='path'?V.path():v==='motor'?V.motor():v==='mex'?V.mex(a):v==='rhymes'?V.rhymes():v==='plan'?V.plan():v==='parent'?V.parent():V.home()}catch(e){html=`<main><p>${e.message}</p></main>`;console.error(e)}
  document.title=APP.ar+' · '+APP.en;document.documentElement.lang=S.lang==='en'?'en':'ar';document.documentElement.dir=S.lang==='en'?'ltr':'rtl';
  $('#app').innerHTML=twemojify(html);window.scrollTo(0,0)}
 const go=p=>{location.hash='#/'+p};
@@ -187,6 +187,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-
  else if(a==='gate'){const v=+($('#gin').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(gate&&v===gate.a*gate.b){unlocked=true;rerender()}else{$('#gerr').textContent=L('إجابة غير صحيحة','Wrong answer');gate=null}}
  else if(a==='lock'){unlocked=false;gate=null;rerender()}
  else if(a==='print'){window.print()}
+ else if(window.G2H&&G2H(a,t)){}
  else if(a==='reset'){if(t.dataset.sure){S=Object.assign({},def);save();unlocked=false;go('')}else{t.dataset.sure=1;t.textContent=L('اضغط مرة أخرى للتأكيد','Tap again to confirm')}}
 });
 window.addEventListener('hashchange',route);
