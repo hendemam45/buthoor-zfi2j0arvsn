@@ -16,7 +16,7 @@ st.textContent=`
 .bfdot{position:absolute;left:50%;top:60px;width:12px;height:12px;border-radius:50%;animation:bfdot 1.4s ease-out infinite}
 .bfburst{position:relative;height:150px}
 .bfdemo{background:linear-gradient(#fff6e4,#fbe3bf);border:2px solid var(--line);border-radius:20px;margin:8px 0;padding:6px}
-.bfdemo svg{display:block;width:100%;height:150px}
+.bfdemo svg{display:block;width:100%;height:150px}.bfdemo.bf3{display:flex;align-items:center;justify-content:center;gap:14px;height:150px}.bfdemo.bf3 img{height:110px;width:auto;max-width:44%;object-fit:contain;animation:bf3b 2s ease-in-out infinite}@keyframes bf3b{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .bfsq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 .bfopt{flex:1 1 90px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;font:inherit;font-size:20px;font-weight:800;cursor:pointer;color:var(--t)}
 .bfopt.ok{border-color:var(--g);background:#e6f4ea}.bfopt.no{border-color:#e9a89f;background:#fdecea}
@@ -128,6 +128,7 @@ const lips=(d,x)=>`<path d="${d}" fill="url(#bl)" stroke="#a82f4c" stroke-width=
 const openM=t=>`<ellipse cx="100" cy="82" rx="52" ry="32" fill="#6b1a2e"/><g clip-path="url(#bmc)"><rect x="50" y="50" width="100" height="14" rx="5" fill="#fff"/>${t}</g><ellipse cx="100" cy="82" rx="52" ry="32" fill="none" stroke="url(#bl)" stroke-width="9"/>`;
 const tongue=a=>`<ellipse cx="100" cy="98" rx="28" ry="15" fill="url(#bt)" stroke="#c4506a" stroke-width="2">${a}</ellipse>`;
 const at=(n,v,d)=>`<animateTransform attributeName="transform" type="translate" values="${v}" dur="${d||'2.4s'}" repeatCount="indefinite"/>`;
+const M3={m1:['feather','m3d_kiss.webp'],m2:['bubbles','m3d_kiss.webp'],m3:['m3d_smile.webp','m3d_kiss.webp'],m4:['balloon'],m5:['tongue_up'],m6:['tongue_side'],m7:['drinks','m3d_kiss.webp'],m8:['bread']};
 const DEMO={
 m1:()=>lips(KISS)+`<g>${at('',"0 0;10 -5;0 0;-6 5;0 0",'2s')}<path d="M118 66 Q150 40 188 56 Q156 66 124 70 Z" fill="#7fc4a8" stroke="#3f8f6f" stroke-width="2"/><path d="M124 68 Q155 56 186 57" stroke="#3f8f6f" stroke-width="2" fill="none"/></g><g stroke="#8bb8d8" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M130 76h18"/><path d="M130 84h26"/></g>`,
 m2:()=>lips(KISS)+[0,1,2].map(i=>`<circle cx="${135+i*14}" cy="70" r="6" fill="#dff1ff" stroke="#6fb7e9" stroke-width="2"><animate attributeName="cy" values="72;18" dur="${2+i*.5}s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="r" values="4;16" dur="${2+i*.5}s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="${2+i*.5}s" begin="${i*.6}s" repeatCount="indefinite"/></circle>`).join(''),
@@ -139,7 +140,7 @@ m7:()=>`<rect x="94" y="8" width="14" height="64" rx="5" fill="#fff" stroke="#3b
 m8:()=>`<rect x="52" y="64" width="96" height="6" fill="#6b1a2e"><animate attributeName="height" values="4;26;4" dur="1.6s" repeatCount="indefinite"/></rect><path d="M52 64 Q100 38 148 64 Q100 56 52 64Z" fill="url(#bl)" stroke="#a82f4c" stroke-width="3" stroke-linejoin="round"/><path d="M52 70 Q100 100 148 70 Q100 82 52 70Z" fill="url(#bl)" stroke="#a82f4c" stroke-width="3" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 22;0 0" dur="1.6s" repeatCount="indefinite"/></path><ellipse cx="100" cy="82" rx="14" ry="8" fill="#e8c07a" stroke="#c9a043" stroke-width="2" opacity=".0"><animate attributeName="opacity" values="0;0;1;0" dur="1.6s" repeatCount="indefinite"/></ellipse>`};
 const _mex=V.mex;
 V.mex=function(id){const h=_mex(id);const d=DEMO[id];if(!d)return h;const j=h.indexOf('<div class="card" style="text-align:start">');if(j<0)return h;
- return h.slice(0,j)+`<div class="bfdemo" aria-hidden="true"><svg viewBox="0 0 200 130" role="img">${GR}${d()}</svg></div>`+h.slice(j)};
+ return h.slice(0,j)+`<div class="bfdemo bf3" aria-hidden="true">${M3[id].map((x,i)=>`<img src="${x.indexOf('/')>0?x:PICS[x]}" alt="" draggable="false" style="animation-delay:${i*.4}s">`).join('')}</div>`+h.slice(j)};
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bf]');if(!t)return;const a=t.dataset.bf;
