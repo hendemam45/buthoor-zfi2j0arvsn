@@ -140,7 +140,7 @@ m7:()=>`<rect x="94" y="8" width="14" height="64" rx="5" fill="#fff" stroke="#3b
 m8:()=>`<rect x="52" y="64" width="96" height="6" fill="#6b1a2e"><animate attributeName="height" values="4;26;4" dur="1.6s" repeatCount="indefinite"/></rect><path d="M52 64 Q100 38 148 64 Q100 56 52 64Z" fill="url(#bl)" stroke="#a82f4c" stroke-width="3" stroke-linejoin="round"/><path d="M52 70 Q100 100 148 70 Q100 82 52 70Z" fill="url(#bl)" stroke="#a82f4c" stroke-width="3" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 22;0 0" dur="1.6s" repeatCount="indefinite"/></path><ellipse cx="100" cy="82" rx="14" ry="8" fill="#e8c07a" stroke="#c9a043" stroke-width="2" opacity=".0"><animate attributeName="opacity" values="0;0;1;0" dur="1.6s" repeatCount="indefinite"/></ellipse>`};
 const _mex=V.mex;
 V.mex=function(id){const h=_mex(id);const d=DEMO[id];if(!d)return h;const j=h.indexOf('<div class="card" style="text-align:start">');if(j<0)return h;
- return h.slice(0,j)+`<div class="bfdemo bf3" aria-hidden="true">${M3[id].map((x,i)=>`<img src="${x.indexOf('/')>0?x:PICS[x]}" alt="" draggable="false" style="animation-delay:${i*.4}s">`).join('')}</div>`+h.slice(j)};
+ return h.slice(0,j)+`<div class="bfdemo bf3" aria-hidden="true">${M3[id].map((x,i)=>`<img src="${x.indexOf('.')>0?x:PICS[x]}" alt="" draggable="false" style="animation-delay:${i*.4}s">`).join('')}</div>`+h.slice(j)};
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bf]');if(!t)return;const a=t.dataset.bf;
