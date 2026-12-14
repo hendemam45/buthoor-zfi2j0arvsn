@@ -280,3 +280,8 @@ small,.note,.prog{color:var(--muted)}
 .g6head{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .g6ex{background:#fff;border:3px solid var(--g);border-radius:22px;padding:8px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gd)}
 .g6ex small{font-weight:800}
+
+/* Contrast: the welcome screen's large title and lead text (>=3:1 on the light background) */
+main.center>h1.big{background:linear-gradient(180deg,#35855f 0%,#1f6b49 45%,#14523a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:none!important}
+main.center>p.lead{color:#5b3413!important}
+main.center .note,main.center>small{color:#4a3524!important}
