@@ -41,7 +41,7 @@ const G2EAT=[
  {a:'monkey',f:'banana', an:['قِرْد','قِرْد','قِرْد','Monkey'],          fo:['مَوْز','مَوْز','مَوْز','Banana'],     s:'القرد يأكل الموز',   es:'The monkey eats the banana', fem:0},
  {a:'hen',   f:'corn',   an:['دَجَاجَة','دَجَاجَة','دَجَاجَة','Hen'],        fo:['ذُرَة','ذُرَة','ذُرَة','Corn'],          s:'الدجاجة تأكل الذرة', es:'The hen eats corn', fem:1},
  {a:'cat',   f:'fish',   an:['قِطَّة','قِطَّة','قِطَّة','Cat'],           fo:['سَمَكَة','سَمَكَة','سَمَكَة','Fish'],    s:'القطة تأكل السمكة',  es:'The cat eats the fish', fem:1},
- {a:'dog',   f:'biscuit',an:['كَلْب','كَلْب','كَلْب','Dog'],             fo:['بِسْكُوِيت','بِسْكُوِيت','بِسْكُوِيت','Biscuit'],s:'الكلب يأكل البسكويت', es:'The dog eats the biscuit', fem:0},
+ {a:'dog',   f:'biscuit',an:['كَلْب','كَلْب','كَلْب','Dog'],             fo:['بِسْكَوِيت','بِسْكَوِيت','بِسْكَوِيت','Biscuit'],s:'الكلب يأكل البسكويت', es:'The dog eats the biscuit', fem:0},
  {a:'cow',   f:'lettuce',an:['بَقَرَة','بَقَرَة','بَقَرَة','Cow'],       fo:['خَسّ','خَسّ','خَسّ','Lettuce'],        s:'البقرة تأكل الخس',   es:'The cow eats lettuce', fem:1},
  {a:'duck',  f:'bread',  an:['بَطَّة','بَطَّة','بَطَّة','Duck'],         fo:['خُبْز','خُبْز','خُبْز','Bread'],         s:'البطة تأكل الخبز',   es:'The duck eats bread', fem:1}
 ];
