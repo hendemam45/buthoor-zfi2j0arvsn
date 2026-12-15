@@ -103,13 +103,13 @@ const G2META={
   lv:l=>[L('ظلال مختلفة','Very different shadows'),L('ظلال أقرب','Closer shadows'),L('ظلال متشابهة','Similar shadows')][l-1]},
  eat:{ic:()=>OB('carrot',110),
   t:()=>L('من يأكل ماذا؟','Who eats what?'),
-  d:()=>L('وصّل كل حيوان بطعامه وقول الجملة','Match each animal to its food and say the sentence'),
+  d:()=>L('وصّل كل حيوان بطعامه وقل الجملة','Match each animal to its food and say the sentence'),
   age:()=>L('من سنتين','From 2 years'),
-  tip:()=>L('بعد كل توصيلة صحيحة، قول الجملة وأشِر إلى الصورة، ثم اطلب من طفلك تكرارها.','After each correct match, say the sentence while pointing at the picture, then ask your child to repeat it.'),
+  tip:()=>L('بعد كل توصيلة صحيحة، قُل الجملة وأشِر إلى الصورة، ثم اطلب من طفلك تكرارها.','After each correct match, say the sentence while pointing at the picture, then ask your child to repeat it.'),
   lv:l=>[L('٣ حيوانات','3 animals'),L('٤ حيوانات','4 animals'),L('٥ حيوانات','5 animals')][l-1]},
  mombaby:{ic:()=>OB('kitten',110),
   t:()=>L('الأم وصغيرها','Mother and baby'),
-  d:()=>L('وصّل كل أم بصغيرها وقول الجملة','Match each mother to her baby and say the sentence'),
+  d:()=>L('وصّل كل أم بصغيرها وقل الجملة','Match each mother to her baby and say the sentence'),
   age:()=>L('من سنتين ونصف','From 2 and a half years'),
   tip:()=>L('علّم طفلك أسماء الصغار: عجل، حمل، مهر، جرو، كتكوت. كرّر الاسم وأشر إليه.','Teach your child the babies\u2019 names: calf, lamb, foal, puppy, chick. Repeat the name and point to it.'),
   lv:l=>[L('٣ أمهات','3 mothers'),L('٤ أمهات','4 mothers'),L('٦ أمهات','6 mothers')][l-1]},
@@ -343,7 +343,7 @@ V.game2=function(type){
  let strip='';
  if(G2.last!=null){const p=G2.pairs[G2.last];
   strip=`<div class="sentstrip"><b>${S.lang==='en'?p.es:p.s}</b>
-  <div class="g2hint">${L('قول الجملة مع طفلك','Say the sentence with your child')}</div>
+  <div class="g2hint">${L('قُل الجملة مع طفلك','Say the sentence with your child')}</div>
   <button class="btn sm" data-act="g2:sent">${spk} ${L('استمع','Listen')}</button></div>`}
  return head(m.t(),'games')+`<main>
  <p class="prog" dir="ltr">${ad(G2.done)} / ${ad(G2.n)}</p>
