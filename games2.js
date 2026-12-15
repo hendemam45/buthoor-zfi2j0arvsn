@@ -93,7 +93,7 @@ const G2META={
   t:()=>L('قول عشان تفتح','Say it to open'),
   d:()=>L('اقلب البطاقتين المتشابهتين وقول الكلمة','Flip the matching cards and say the word'),
   age:()=>L('من ٣ سنوات','From 3 years'),
-  tip:()=>L('قبل قلب البطاقة الثانية، اطلب من طفلك أن يقول كلمة البطاقة الأولى. الكلمة لا تُفتح إلا إذا قالها.','Before flipping the second card, ask your child to say the first card\u2019s word. The pair only opens when they say it.'),
+  tip:()=>L('قبل قلب البطاقة الثانية، اطلب من طفلك أن يقول كلمة البطاقة الأولى. لو قالها اضغط «قالها»، ولو لسه ما بينطقش اضغط «افتح البطاقتين بدون نطق» فيفتح الزوج من غير انتظار.','Before flipping the second card, ask your child to say the first card\u2019s word. The pair only opens when they say it.'),
   lv:l=>[L('٤ أزواج','4 pairs'),L('٦ أزواج','6 pairs'),L('٨ أزواج','8 pairs')][l-1]},
  shadow:{ic:()=>`<span class="sil">${OB('cat',110)}</span>`,
   t:()=>L('مين في الظل؟','Who is in the shadow?'),
@@ -117,7 +117,7 @@ const G2META={
   t:()=>L('نفس ولا مختلف','Same or different'),
   d:()=>L('اسمع كلمتين: هل هما نفس الكلمة أم مختلفتان؟','Hear two words: are they the same word or different?'),
   age:()=>L('من سنتين ونصف','From 2 and a half years'),
-  tip:()=>L('إذا أخطأ طفلك، قول الكلمتين بنفسك ببطء وأشر إلى الفرق، ثم أعد المحاولة.','If your child misses, say both words slowly yourself, point out the difference, and try again.'),
+  tip:()=>L('إذا أخطأ طفلك، قُل الكلمتين بنفسك ببطء وأشر إلى الفرق، ثم أعد المحاولة.','If your child misses, say both words slowly yourself, point out the difference, and try again.'),
   lv:l=>[L('كلمات مختلفة تمامًا','Clearly different words'),L('كلمات قريبة الصوت','Close-sounding words'),L('يختلفان بصوت واحد','Differ by one sound')][l-1]},
  soundhunt:{ic:()=>ui('magnify',110),
   t:()=>L('صيد الصوت','Sound hunt'),
@@ -262,6 +262,7 @@ V.game2=function(type){
     <button class="btn sm good" data-act="g2:said">${L('قالها','Said it')}</button>
     <button class="btn sm" data-act="g2:hear">${spk} ${L('استمع','Listen')}</button>
     <button class="btn sm again" data-act="g2:notyet">${L('ليس بعد','Not yet')}</button>
+    <button class="btn sm" data-act="g2:open">${L('افتح البطاقتين بدون نطق','Open the pair without saying it')}</button>
    </div></div>`}
   return head(m.t(),'games')+`<main>
   <p class="prog" dir="ltr">${L('المحاولات','Moves')}: ${ad(G2.moves)} · ${L('المجموعة','Set')}: ${L(G2.theme.ar,G2.theme.en)}</p>
@@ -381,6 +382,7 @@ function G2H(a,t){
  if(a==='g2:said'&&G2.pend){const[x,y]=G2.pend;x.m=y.m=true;x.f=y.f=false;G2.pend=null;G2.ok++;log(0,1);beep(true);save();rerender();return true}
  if(a==='g2:hear'&&G2.pend){say(G2.pend[0].it);return true}
  if(a==='g2:notyet'&&G2.pend){const[x,y]=G2.pend;x.f=y.f=false;G2.pend=null;rerender();return true}
+ if(a==='g2:open'&&G2.pend){const[x,y]=G2.pend;x.m=y.m=true;x.f=y.f=false;G2.pend=null;G2.moves++;save();rerender();return true}
  // مين في الظل؟
  if(a==='g2:sh'&&G2.type==='shadow'&&G2.q){
   if(G2.q.solved)return true;
