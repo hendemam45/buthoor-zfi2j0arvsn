@@ -164,7 +164,7 @@ function mk(h){if(!ov){ov=document.createElement('div');ov.id='cr-ov';document.b
 
 function render(){
 if(!gateOK)return gate();
-var h='<div id="cr-top"><h2>ركن الأسرة - '+NAMES[APP]+'</h2><button class="cr-b s" id="cr-x">رجوع للتطبيق</button></div><div id="cr-tabs">';
+var h='<div id="cr-top"><h2>ركن الأسرة - '+NAMES[APP]+'</h2><span style="font-size:11px;opacity:.85">الإصدار {{BUILD_STAMP}}</span><button class="cr-b s" id="cr-x">رجوع للتطبيق</button></div><div id="cr-tabs">';
 TABS.forEach(function(t){h+='<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>'});
 h+='</div><div id="cr-bd">'+body()+'</div>';
 mk(h);
@@ -248,7 +248,7 @@ function setHTML(){
 function tg(id,t,on,sub){return '<div class="cr-tog"><div><b>'+t+'</b><div class="cr-note">'+sub+'</div></div><button class="cr-chip'+(on?' on':'')+'" id="'+id+'">'+(on?'مفعّل':'متوقف')+'</button></div>'}
 return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-bd2','وضع النوم الهادئ',S.bed,'ألوان خافتة، بدون حركة، وأصوات أبطأ')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>المحتوى</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
 
-function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>الإصدار {{BUILD_STAMP}}</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>التطبيق لا يغني عن تقييم الدكتور.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
+function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>التطبيق لا يغني عن تقييم الدكتور.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
 
 function repHTML(c){return '<div class="cr-c"><h3>تقرير للطبيب بضغطة واحدة</h3><p>ينشئ ملخصًا منظمًا لـ'+esc(c.name)+': البيانات الأساسية والممارسة والتقييمات. اختر "حفظ كـ PDF" من نافذة الطباعة.</p><button class="cr-b" id="cr-rep">إنشاء التقرير</button></div>'}
 
@@ -337,3 +337,6 @@ function init(){fab();setTimeout(remind,2500)}
 window.__care={open:open,S:function(){return S}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* BUILD_STAMP-HIDE */
+(function(){function f(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue&&n.nodeValue.indexOf('{{')>-1?1:3}}),n;while((n=w.nextNode())){var t=n.nodeValue.replace(/\s*•?\s*\{\{BUILD_STAMP\}\}/g,'').replace(/الإصدار\s*$/,'').trim();if(!t){if(n.parentElement)n.parentElement.style.display='none'}else{n.nodeValue=t}}}catch(e){}}[600,1800,3500].forEach(function(ms){setTimeout(f,ms)})})();
