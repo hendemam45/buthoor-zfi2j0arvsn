@@ -164,7 +164,7 @@ function mk(h){if(!ov){ov=document.createElement('div');ov.id='cr-ov';document.b
 
 function render(){
 if(!gateOK)return gate();
-var h='<div id="cr-top"><h2>ركن الأسرة - '+NAMES[APP]+'</h2><span style="font-size:11px;opacity:.85">الإصدار {{BUILD_STAMP}}</span><button class="cr-b s" id="cr-x">رجوع للتطبيق</button></div><div id="cr-tabs">';
+var h='<div id="cr-top"><h2>ركن الأسرة - '+NAMES[APP]+'</h2><button class="cr-b s" id="cr-x">رجوع للتطبيق</button></div><div id="cr-tabs">';
 TABS.forEach(function(t){h+='<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>'});
 h+='</div><div id="cr-bd">'+body()+'</div>';
 mk(h);
