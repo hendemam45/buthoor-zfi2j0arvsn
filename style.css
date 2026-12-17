@@ -1,4 +1,4 @@
-@font-face{font-family:Cairo;src:url('Cairo.ttf');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Cairo;src:url('Cairo-subset.woff') format('woff');font-weight:200 1000;font-display:swap}
 :root{--beige:#f6ecd9;--cream:#fffaf0;--g:#3f8f6f;--gd:#2f6f57;--p:#f4b58a;--pd:#e8935a;--t:#2b3a33;--line:#e4d8c3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--beige);color:var(--t);font-family:Cairo,'Noto Sans Arabic',system-ui,sans-serif;font-size:18px;line-height:1.6}
