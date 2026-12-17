@@ -52,7 +52,7 @@ async function doRecord(){
   mr.ondataavailable=e=>ch.push(e.data);
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(REC)URL.revokeObjectURL(REC);REC=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));const p=document.getElementById('bfrp');if(p){p.disabled=false;p.style.opacity=1}if(s)s.textContent=L('تم التسجيل. اسمع صوتك.','Saved. Listen to yours.')};
   if(s)s.textContent=L('جارٍ التسجيل… تكلّم الآن','Recording... speak now');mr.start();setTimeout(()=>{if(mr.state!=='inactive')mr.stop()},3000)
- }catch(e){if(s)s.textContent=L('تعذّر الوصول إلى الميكروفون على هذا الجهاز.','The microphone is not available on this device.')}}
+ }catch(e){if(s)s.textContent=L('تعذّر الوصول إلى الميكروفون. اسمحي به من إعدادات المتصفح. تقدّم طفلك محفوظ.','The microphone is not available. Allow it in your browser settings. Your child\'s progress is saved.')}}
 
 /* ---------- 2) celebration ---------- */
 function burst(){const cols=['#f2c14e','#e8935a','#3f8f6f','#c7746a','#8a7aa6','#6fb7e9'];let d='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=70+(i%3)*18;d+=`<i class="bfdot" style="background:${cols[i%6]};--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r*.8)}px;animation-delay:${(i%4)*.12}s"></i>`}
